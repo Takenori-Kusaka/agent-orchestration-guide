@@ -1,0 +1,25 @@
+{
+  "name": "agent-orchestration-guide",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "brand:sync": "node scripts/brand-sync.mjs",
+    "brand:check": "node scripts/brand-sync.mjs --check",
+    "slides:build": "node scripts/slides/build.mjs",
+    "slides:check": "node scripts/slides/check.mjs",
+    "slides:text": "node scripts/slides/text.mjs",
+    "slides:meta": "node scripts/slides/meta.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "jszip": "^3.10.2",
+    "marked": "^12.0.0",
+    "pptxgenjs": "^3.12.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-icons": "^5.7.0",
+    "sharp": "^0.33.5",
+    "yaml": "^2.4.0"
+  }
+}

@@ -8,3 +8,6 @@ research/deck_text.md
 research/deck_text_*.md
 *.tmp
 .delegation/
+node_modules/
+.tmp/
+tmp/

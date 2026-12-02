@@ -1,0 +1,25 @@
+{
+  "//": "題材ごとの設定。scripts/slides/lib.mjs が読む。書式は docs-src/slides.md 4 章",
+  "title": "AI コーディングエージェントの階層オーケストレーション",
+  "subtitle": "リーダーが検証し、メンバーが手を動かす。利用枠と品質を両立させる設計と運用の判断の材料",
+  "subject": "並列に動く AI コーディングセッションを、リーダー（依頼・検証・引き渡し）とメンバー（別の CLI・別の利用枠で実作業）の階層に組み替えるための、根拠つきのガイド",
+  "footer": "AI コーディングエージェントの階層オーケストレーション｜2026-12 時点",
+  "refs": [
+    { "key": "doc", "label": "公式・論文" },
+    { "key": "case", "label": "事例・報告" },
+    { "key": "book", "label": "書籍" }
+  ],
+  "//refs": "doc = 製品の公式文書（確認日つき）・査読つき論文・プレプリント（その旨を書く）、case = 各社の技術記事・事故の報告・体験談（自己申告）、book = 書籍の章・節・印刷ページ",
+  "stages": null,
+  "titleMax": 34,
+  "signature": "agent-orchestration / LEAD-VERIFY",
+  "coverFigure": {
+    "steps": [
+      { "t": "人が依頼", "kind": "human" },
+      { "t": "リーダーが委ねる", "kind": "machine" },
+      { "t": "メンバーが作る", "kind": "machine" },
+      { "t": "人が承認", "kind": "human" }
+    ],
+    "gates": 3
+  }
+}
