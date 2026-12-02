@@ -1,1 +1,113 @@
-{ "status": "draft" }
+{
+  "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は scripts/slides/meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(docs/slides.md 2 章)",
+  "topic": "guide",
+  "title": "AI コーディングエージェントの階層オーケストレーション",
+  "status": "ready",
+  "slides": 113,
+  "parts": [
+    {
+      "file": "deck/p00.mjs",
+      "section": "Part 0 この資料の使い方",
+      "slides": 6
+    },
+    {
+      "file": "deck/p01.mjs",
+      "section": "Part 1 利用枠はなぜ 2 日で尽きるのか",
+      "slides": 8
+    },
+    {
+      "file": "deck/p02.mjs",
+      "section": "Part 2 階層に組み替える",
+      "slides": 11
+    },
+    {
+      "file": "deck/p03.mjs",
+      "section": "Part 3 任せる・任せないの境目",
+      "slides": 9
+    },
+    {
+      "file": "deck/p04.mjs",
+      "section": "Part 4 依頼を設計する",
+      "slides": 10
+    },
+    {
+      "file": "deck/p05.mjs",
+      "section": "Part 5 検証を設計する",
+      "slides": 10
+    },
+    {
+      "file": "deck/p06.mjs",
+      "section": "Part 6 役割ごとの受け入れ基準",
+      "slides": 10
+    },
+    {
+      "file": "deck/p07.mjs",
+      "section": "Part 7 やり直しを収束させる",
+      "slides": 8
+    },
+    {
+      "file": "deck/p08.mjs",
+      "section": "Part 8 失敗の型とアンチパターン",
+      "slides": 10
+    },
+    {
+      "file": "deck/p09.mjs",
+      "section": "Part 9 モデルと CLI の組み合わせ",
+      "slides": 10
+    },
+    {
+      "file": "deck/p10.mjs",
+      "section": "Part 10 人が関わる場所と権限",
+      "slides": 13
+    },
+    {
+      "file": "deck/p11.mjs",
+      "section": "Part 11 導入して見直す",
+      "slides": 8
+    }
+  ],
+  "source": {
+    "sha256": "9fc00eb66d752089365279bdd6bdd7f9326cf8393da277d77a3f6b0e14c20757",
+    "files": [
+      "deck.json",
+      "deck/p00.mjs",
+      "deck/p01.mjs",
+      "deck/p02.mjs",
+      "deck/p03.mjs",
+      "deck/p04.mjs",
+      "deck/p05.mjs",
+      "deck/p06.mjs",
+      "deck/p07.mjs",
+      "deck/p08.mjs",
+      "deck/p09.mjs",
+      "deck/p10.mjs",
+      "deck/p11.mjs"
+    ]
+  },
+  "tokensSha256": "cc941659b7416b3186e32cc3749435997e6728420ef7515319d3bc711ccf0bca",
+  "canon": {
+    "name": "一次資料（製品の公式文書・論文・各社の記事・書籍）。確かめた記録は slides/guide/reviews/verify_pNN.md",
+    "repository": "",
+    "path": "",
+    "commit": "4ddc537",
+    "version": "",
+    "confirmedAt": "2026-12-03"
+  },
+  "license": {
+    "canon": "",
+    "attribution": "スライドと文章は CC BY 4.0（日下 武紀）。引用・要約した論文・記事・製品資料の権利は、それぞれの著者と発行元にあります",
+    "changes": ""
+  },
+  "docswell": {
+    "url": null,
+    "id": null,
+    "publishedAt": null,
+    "replacedAt": null
+  },
+  "export": {
+    "at": "2026-12-02",
+    "sourceSha256": "9fc00eb66d752089365279bdd6bdd7f9326cf8393da277d77a3f6b0e14c20757",
+    "slides": 113,
+    "pdfSha256": "b4a1d2ee0464b38db710d5880d38f59d91c402a76cb12ee42b40466b83102dfb"
+  }
+}

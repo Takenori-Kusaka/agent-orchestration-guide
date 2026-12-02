@@ -110,7 +110,7 @@ export default (L) => {
     });
     const y = 2.05, h = 1.35, gap = 0.38;
     L.flow(s, [
-      { t: '差し戻し', d: '同じ条件で 2 回、全体で 4 巡まで', kind: 'machine' },
+      { t: '差し戻し', d: '同じ条件で 2 回、全体で 4 巡', kind: 'machine' },
       { t: '依頼の見直し', d: '依頼書、課題の切り方、前提', kind: 'machine' },
       { t: '差し戻し', d: '見直しのあとは 1 回だけ', kind: 'machine' },
       { t: '人が決める', kind: 'human' },
