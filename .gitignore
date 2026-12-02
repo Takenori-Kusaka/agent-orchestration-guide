@@ -1,0 +1,10 @@
+research/books/
+research/private/
+deck/node_modules/
+deck/qa/
+deck/*.pptx
+deck/make.sh
+research/deck_text.md
+research/deck_text_*.md
+*.tmp
+.delegation/
