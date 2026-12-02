@@ -15,11 +15,12 @@
   "signature": "agent-orchestration / LEAD-VERIFY",
   "coverFigure": {
     "steps": [
-      { "t": "人が依頼", "kind": "human" },
-      { "t": "リーダーが委ねる", "kind": "machine" },
-      { "t": "メンバーが作る", "kind": "machine" },
+      { "t": "人が頼む", "kind": "human" },
+      { "t": "リーダー", "kind": "machine" },
+      { "t": "メンバー", "kind": "machine" },
       { "t": "人が承認", "kind": "human" }
     ],
     "gates": 3
-  }
+  },
+  "reader": { "knownTerms": ["CLI", "API", "PR", "AI"] }
 }
