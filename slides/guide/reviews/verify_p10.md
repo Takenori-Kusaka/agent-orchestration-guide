@@ -142,3 +142,24 @@
 | 10-10 | EU 第 14 条の適用の時期 | artificialintelligenceact.eu のページ上部に「Comes into force 2 December 2027 … / 2 August 2028 …」の表示がある。EUR-Lex の原文は開けていない | 転載のページを読んだ | 時期は書かず、「適用の時期は未確認」と面に書いた |
 
 足した行：30 行（合わせて 90 行）。
+
+## 2 回目の点検の反映（2026-12-03）で足した行・直した行
+
+番号は、10-8 が新しい枚、もとの 10-8〜10-11 が 10-9〜10-12 になった。
+
+| スライドの題（反映後の番号） | 事実・数・用語 | 一次資料の URL と該当箇所 | 確かめ方 | 結果 |
+| --- | --- | --- | --- | --- |
+| 10-1 | 題「受け入れられていた」 | 原文は「users accept 93% of them」 | ― | 直した（「そのまま通されていた」は原文より強かった） |
+| 10-7 | Kiro：手元の（stdio の）MCP は既定で囲いの外。包む設定を入れると中 | https://kiro.dev/docs/sandbox 「Inside the sandbox: … Stdio MCP server processes, when you turn on MCP wrapping」「mcpSandboxing … default false」 | 文書を読み直した | 直した |
+| 10-7 | Kiro：Windows で管理者の設定が要るのは、通信を許す 2 つの型。通信を止める型は設定の前でも使える。Linux は bwrap が要る | 同「Windows: One administrator setup before COMMON_DEPENDENCIES or DEFAULT_ALLOWED can run commands … DEFAULT_BLOCKED works before setup」「Linux: Bubblewrap (bwrap) on your PATH. Kiro does not install it」 | 文書を読み直した | 直した |
+| 10-8 メンバーの出力は、指示ではなくデータとして読む | OWASP LLM01:2025：外の情報源（Web、ファイル）から来た内容が、モデルの振る舞いを変えうる | https://genai.owasp.org/llmrisk/llm01-prompt-injection/ 「Indirect prompt injections occur when an LLM accepts input from external sources, such as websites or files」 | ページを読んだ | 一致 |
+| 10-8 | 同：外から来た内容を分けて印を付ける。権限を最小に。影響の大きい操作に人の承認 | 同、予防策「4. Enforce privilege control and least privilege access」「5. Require human approval for high-risk actions」「6. Segregate and identify external content … Separate and clearly denote untrusted content」 | ページを読んだ | 一致（推奨、と面に書いた） |
+| 10-8 | リーダーにもメンバーにも、起動した人の権限（ログイン済みの CLI、環境変数）が見える。報告を通って指示が届きうる。データとして読み、人に報告する | 一次資料の文ではない。近い事実は、10-4（スクリプトが環境変数とトークンを取った）と 10-5（AI が端末のトークンを使った） | ― | 本ガイドの考え、と根拠の行とノートに書いた |
+| 10-8 | メンバーがリーダーのシェルの子プロセスとして囲われるか | 確かめていない | ― | 載せていない |
+| 10-10 | Kiro の料金ページの限定 | https://kiro.dev/pricing 「third-party automation harnesses (such as OpenClaw) that route requests outside of Kiro's native interfaces is not permitted」 | ページを読み直した | 直した（限定を戻した） |
+| 10-11 | AI 事業者ガイドライン：安全性の項の 1 文 | 本編 PDF 2）安全性 ①「…当該 AI の性質・用途等に照らし、必要に応じて定期的かつ客観的なモニタリング及び対処も含めて人間がコントロールできる制御可能性を確保する」 | PDF を読み直した | 直した（1 つの項の文にし、条件を戻した） |
+| 10-11 | 同：人間中心の項の文（ノート） | 本編 PDF 1）人間中心 ②「自動化バイアス等の AI に過度に依存するリスクに注意を払い、必要な対策を講じる」 | PDF を読み直した | 項の名を添えてノートに分けた |
+| 10-11 | EU：高リスクの AI システムの要件（第 III 章 第 1〜3 節。第 14 条を含む）の適用は、別表 III による場合 2027-12-02、別表 I による場合 2028-08-02 | https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng 第 113 条 (c) の書き換え「Chapter III, Sections 1, 2, and 3 … shall apply from: (i) 2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III; and (ii) 2 August 2028 … Article 6(1) and Annex I」 | 取得の道具（Tavily の extract）で EUR-Lex のページを開いて読んだ。curl での直接の取得は HTTP 202 の空の応答だった。第 14 条が第 III 章 第 2 節にあることは、条文の転載（artificialintelligenceact.eu）の章立てによる | 直した（日付を書いた） |
+| 10-12 | 勧めた境界（囲い、保護ブランチ、絞ったトークン）は実機で試していない | メモ 01a（試したのは deny、再開、打ち切りなど） | メモを読んだ | 足した |
+
+足した行：12 行（合わせて 102 行）。

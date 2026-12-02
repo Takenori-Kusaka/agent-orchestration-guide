@@ -18,7 +18,7 @@
       { "t": "人が頼む", "kind": "human" },
       { "t": "作る", "kind": "machine" },
       { "t": "確かめる", "kind": "machine" },
-      { "t": "人が承認", "kind": "human" }
+      { "t": "渡す", "kind": "machine" }
     ],
     "gates": 3
   },

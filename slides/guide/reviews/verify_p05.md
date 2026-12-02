@@ -24,14 +24,19 @@
 | 5-3 報告は申告として読み、自分で実行して確かめる | 4 つの順（報告を読む → 基点との差分を読む → 自分で実行する → 完了条件と照らす）。どの課題でも行う最低線 | `appendix/A_leader-member-instructions.md` 3.4 節の 1〜5 | 付録を読んだ | 一致。本ガイドの考えと面・根拠の行に書いた |
 | 5-3 | 公式の手引き：証拠（実行したコマンドと出力）を出させる。出力を読むほうが、再実行より速い | https://code.claude.com/docs/en/best-practices 「Give Claude a check to run」の節「ask Claude for evidence: the command it ran and its output … reading the output is faster than rerunning the check yourself」 | 本文を読んだ | 一致。人が Claude に頼む場面の記述なので、注記のラベルに範囲を書いた |
 | 5-3 | 実行を最低線に置く理由（別の製品の出力は確かめていない入力）と費用（リーダーの利用枠に載る） | 一次資料に無い。取りまとめ役の判断による本ガイドの考え | — | 本ガイドの考え・効果は測っていない、と面に書いた |
-| 5-3 | 書籍：確かさの点数を申告させ、低ければ人へ上げる方法を勧める。9 章は実行の跡で判定する | メモ 10 の 3 章の 5（p.250〜251、p.214） | 対応表から引いた | 一致。隠さず注記に並べた |
-| 5-4 まとめ役が確かめない並列は、単独より成績が低かった（点検 A12 で題と証拠を変更） | 平均の成功率：単独 0.466、独立 0.370、分散 0.477、中央 0.463、ハイブリッド 0.452 | https://arxiv.org/html/2512.08296v3 表 5 の「Success Rate (S)」の行（SAS 0.466、Independent 0.370、Decentralized 0.477、Centralized 0.463、Hybrid 0.452）。4 章の文「mean success 0.370 vs. 0.466 SAS」 | 表を自分で開いて読んだ | 直した（証拠を係数から成功率に替えた） |
-| 5-4 | 確かめる構成（中央）も、単独を上回っていない | 同上。0.463 対 0.466 | 表の値を比べた | 一致。リードに書いた |
+| 5-3 | 費用：任せたときにリーダーの枠に載る量は 5〜10 分の 1。最低線を別々に実行すると 5〜7 分の 1、検証を 1 本にまとめて末尾だけ読むと 10 分の 1 | 本ガイドの試算（取りまとめ役が全 Part でそろえた値。式は `reviews/recheck-a-2026-12-03.md` と Part 3）。自分では計算し直していない | 取りまとめ役の指示の値を写した | 本ガイドの試算（例示で実測ではない）と面に書いた |
+| 5-3 | 費用を抑える書き方（検証コマンドを 1 本に、出力はファイルに流し終了コードと失敗の名前だけ読む） | 一次資料に無い | — | 本ガイドの考え |
+| 5-3（5-8 へ移した） | 書籍：確かさの点数を申告させ、低ければ人へ上げる方法を勧める。9 章は実行の跡で判定する | メモ 10 の 3 章の 5（p.250〜251、p.214） | 対応表から引いた | 一致。隠さず注記に並べた |
+| 5-4 互いに確かめない並列だけが、単独より成績が低かった（点検 A12 で証拠を変更。2 回目の点検で題を表 5 に合わせた） | 平均の成功率：単独 0.466、独立 0.370、分散 0.477、中央 0.463、ハイブリッド 0.452 | https://arxiv.org/html/2512.08296v3 表 5 の「Success Rate (S)」の行（SAS 0.466、Independent 0.370、Decentralized 0.477、Centralized 0.463、Hybrid 0.452）。4 章の文「mean success 0.370 vs. 0.466 SAS」 | 表を自分で開いて読んだ | 直した（証拠を係数から成功率に替えた） |
+| 5-4 | 最も高いのは、まとめ役のいない分散（0.477）。単独より低いのは独立（0.370）だけ | 同上。表 5 の「Success Rate (S)」 | 表を開き直して読んだ | 直した（2 回目の点検。前の題「まとめ役が確かめない並列は…」は表と合わなかった） |
+| 5-4 | 不利な行：中央集権は、1 つで解く場合と同じ成績を、往復 27.7 対 7.2、千トークンあたりの成功 21.5 対 67.7 で出した | 同上。表 5 の「Turns (T)」（SAS 7.2±2.1、Centralized 27.7±8.1）と「Success/1K tokens」（SAS 67.7、Centralized 21.5） | 表を開き直して読んだ | 一致（2 回目の点検で面に出した。ノートの「約 4 倍」「約 3 分の 1」は 27.7÷7.2＝3.8、21.5÷67.7＝0.32 から） |
+| 5-4 | 構成の呼び方（1 つで解く、独立、中央集権、ハイブリッド、分散） | `deck/p03.mjs` の 3-6 と同じ語にそろえた | p03.mjs を読んだ | 直した |
+| 5-4 | 確かめる構成（中央集権）も、単独を上回っていない | 同上。0.463 対 0.466 | 表の値を比べた | 一致。リードに書いた |
 | 5-4 | 4 つの構成の中身：独立＝集める役とだけつながる、中央＝まとめ役と各エージェント、分散＝全員が互いに、ハイブリッド＝まとめ役に一部の相互のやり取りを足す | 同上 3 章「Independent: … agent-to-aggregator only, no peer communication」「Centralized: … orchestrator-to-agents only」「Decentralized: … all-to-all topology」「Hybrid: … orchestrator plus limited peer-to-peer」。中央が確かめることは 4.4 節「sub-agent outputs pass through an orchestrator that cross-checks reasoning steps before aggregation」 | 本文を読んだ | 一致 |
 | 5-4 | 誤りの増幅の係数：独立 17.2、中央 4.4。作業の記録からの推定。回帰では有意でなく、著者は差を効率と手間で説明する | 同上。表 5 の「Error Amp」、3 章「estimated from execution-trace token analysis」、4 章「neither the main effect of error amplification (β=0.014, p=0.658) … reaches statistical significance」「better explained by other coordination mechanisms, particularly efficiency (Ec) and overhead (O%)」 | 本文を読んだ | 一致。注記に、何の推定かと、有意でないことを添えた |
 | 5-4 | 「課題の成否で測ると約 1.1〜1.3 倍」 | 同上 3 章の文にはあるが、表 5 の成功率から失敗率の比を計算すると 0.98〜1.18 で合わない（点検 A13） | 表から計算した | 載せるのをやめた |
 | 5-4 | 6 つの評価課題、260 の構成、同じ道具と計算量。版 3 は 2026-04-08。査読前。Google Research のブログでも紹介 | https://arxiv.org/abs/2512.08296 （版の履歴、要旨）。ブログ https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/ | ページを読んだ | 一致 |
-| 5-5 確かめる仕組みの効果を測った研究を、3 本挙げる（点検 A15 で題を変更。3 本を選んだのは本ガイド） | AgentCoder：テストの正確さ 61.0% → 87.8%（HumanEval。1 つの役に両方 対 役を分ける） | https://arxiv.org/html/2312.13010v3 4.7 節、表 6「Single Agent 61.0 / 51.8、Multiple Agents 87.8 / 89.9」。GPT-3.5-turbo | 本文を読んだ | 直した（メモは 61.0% を「プログラマ単独の成績」と書いていたが、テストの正確さの値） |
+| 5-5 確かめる仕組みの効果は、3 つの研究で測られている（2 回目の点検で題を主張の文に。3 本を選んだのは本ガイドとリードに書いた） | AgentCoder：テストの正確さ 61.0% → 87.8%（HumanEval。1 つの役に両方 対 役を分ける） | https://arxiv.org/html/2312.13010v3 4.7 節、表 6「Single Agent 61.0 / 51.8、Multiple Agents 87.8 / 89.9」。GPT-3.5-turbo | 本文を読んだ | 直した（メモは 61.0% を「プログラマ単独の成績」と書いていたが、テストの正確さの値） |
 | 5-5 | AgentCoder：同じ比較での正答率 71.3% → 79.9% | https://arxiv.org/html/2312.13010v3 4.7 節「the single agent has only 71.3% and 79.4% pass@1 for HumanEval and MBPP, while the multi-agent setup (AgentCoder) obtains 79.9% and 89.9%」 | 本文を読んだ | 一致（点検 A16 で足した） |
 | 5-5 | AgentCoder：テストを書く役にはコードを見せない | 同上。1 章「AgentCoder generates tests without seeing the whole code snippet」 | 本文を読んだ | 一致 |
 | 5-5 | AgentCoder は査読前 | https://arxiv.org/abs/2312.13010 （版 3、2024-05-24。備考欄は「24 pages, 12 figures」だけ） | ページを読んだ | 一致（掲載先の記載が無いので「査読前」） |
@@ -58,7 +63,7 @@
 | 5-8 | 公式の手引き：「All tests pass」だけでは分からない。証拠を求める | https://code.claude.com/docs/en/best-practices 「"All tests pass" on its own tells you very little」 | 本文を読んだ | 一致 |
 | 5-9 リーダーの価値は、検証にある | まとめ。新しい事実は無い | この Part の各行 | — | 一致 |
 
-行数：53。
+行数：58。
 
 ## 載せるのをやめたもの
 

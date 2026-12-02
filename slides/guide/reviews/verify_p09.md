@@ -102,3 +102,15 @@
 | 9-8 Kiro CLI で確かめたこと | 定義はグローバルの場所。打ち切りは 6 秒。`--agent` と `--resume-id` の併用は未確認 | `research/notes/01a_kiro-cli-local-check.md` の追記 | 読んだ | 一致 |
 
 題の変更（点検の反映）：Part の名「モデルと CLI の組み合わせ」、9-2「Codex が Claude の下書きを見直すと、合格率は下がった」、9-3「別の提供元のモデルでも、誤りは似る」、9-6「提供元を分けるのは、枠の実利と検査があるとき」。9-4 と 9-7 は、種類を流れの図に変えた。採否は `p09-review-2026-12-03-response.md`。
+
+## 2 回目の点検の反映で確かめたこと（2026-12-03）
+
+| スライドの題 | 事実・数・用語 | 一次資料の URL と該当箇所 | 確かめ方 | 結果 |
+| --- | --- | --- | --- | --- |
+| 9-5 | Claude Code の非対話の再開は `--resume` に会話の ID を渡す | https://code.claude.com/docs/en/headless 「Use --continue to continue the most recent conversation, or --resume with a session ID to continue a specific conversation」、例 `claude -p "Continue that review" --resume "$session_id"`。`claude --help`（2.1.334）「-r, --resume [value]」 | ページを取得して読んだ。ヘルプは表示だけ | 一致（前の節の「点検の確認に依る」は、これで自分でも確かめた） |
+| 9-5 | Gemini CLI の `--resume` と `-p` の併用 | https://geminicli.com/docs/cli/cli-reference （`gemini -r "latest" "query"` の例はある）、https://geminicli.com/docs/cli/headless/ | 読んだ | 併用の記述は無い。面は「文書に明記なし」 |
+| 9-3 | 同じ提供元であることの上乗せ | Kim ほか Table 1 の係数 0.066、0.022 | 前の節と同じ | 面を「回帰の係数で 0.02〜0.07」に直した（「ポイント」への読み替えをやめた） |
+| 9-1 | グラフの 4 つの値（65.1、57.5、59.1、65.7） | 上の 9-1 の行と同じ資料 | ― | 一致。札から棒グラフに変えた。比べた相手が左右で違うことを面に書いた |
+| 9-8 | 禁止の規則は、再開した会話の中で試した | `research/notes/01a` 追記「`deny` の効き（再開した会話で）」 | 読んだ | 一致（面に足した） |
+
+追記（2026-12-03）：9-8 の題を、取りまとめ役の指示で「Kiro CLI では、起動・再開・禁止の規則が 1 回ずつ働いた」にした（前の題「Kiro CLI で確かめたこと」。outline と違う）。支えるのは面の表の 1〜3 行目。条件（1 回ずつ、Windows 11、版 3.8.1、無料プラン、小さな課題）はリードにある。
