@@ -41,7 +41,7 @@
 | 同上 | Magentic-One は、繰り返しや進展のなさで数を足し、実験では 2 を超えると計画を作り直す | 論文 3 章「If a loop is detected, or there is a lack of forward progress, the counter is incremented. As long as this counter remains below a threshold (≤ 2 in our experiments) … if the counter exceeds the threshold, the Orchestrator breaks from the inner loop … updates the task ledger, revises the original plan」 | 本文を読んだ | 一致 |
 | 同上 | 書籍：再試行が 3 回以上で知らせる例。根拠は示されていない | メモ 10 の対応表（10.5、p.232） | 対応表から引いた | 一致（本文は未確認） |
 | 同上 | 見直しのあとも通らなければ、人が決める | 一次資料に無い。付録 A の 3.5 | 丹（人が判定する）で示した | 本ガイドの考えとして載せた |
-| 原因は、その場で書く | 原因のエージェントを当てた割合 53.5%、手順を当てた割合 14.2%（最良の方法） | Who&When 要旨「The best method achieves 53.5% accuracy in identifying failure-responsible agents but only 14.2% in pinpointing failure steps」 | 要旨を読んだ | 一致 |
+| 後から原因を当てるのは難しい。だから、その場で書く（以下「同上」はこの枚） | 原因のエージェントを当てた割合 53.5%、手順を当てた割合 14.2%（最良の方法） | Who&When 要旨「The best method achieves 53.5% accuracy in identifying failure-responsible agents but only 14.2% in pinpointing failure steps」 | 要旨を読んだ | 一致 |
 | 同上 | 127 の仕組みの失敗の記録 | 要旨「failure logs from 127 LLM multi-agent systems」 | 要旨を読んだ | 一致 |
 | 同上 | 記録を LLM に読ませて当てる方法を 3 つ試した | 4.1 節（All-at-once、Step-by-step、Binary search） | 本文を読んだ | 一致 |
 | 同上 | 課題は汎用のアシスタント向けで、コーディングではない | 3 章「A query from GAIA or AssistantBench」 | 本文を読んだ | 一致 |
@@ -55,3 +55,21 @@
 - 題「経緯をファイルに残せば、やり直しは終わる」（outline の 7-7）は、効果が測られていないので「経緯をファイルに残し、やり直しを収束させる」に変えた
 - `--resume`（その場所の最新の会話を再開）は、複数のメンバーを同じ場所で動かしたときの取り違えを実機で確かめていないので、面には ID を指定する再開だけを書いた
 - Magentic-One の台帳を外すと成績が 31% 下がる、という記述（論文の 5 章）は読んだが、汎用の課題での値で、この Part の主張に要らないので載せていない
+
+## 点検（p07-p08-review-2026-12-03.md）の反映で足した・直した行
+
+| スライドの題 | 事実・数・用語 | 出どころ（一次資料の該当箇所） | 確かめ方 | 結果 |
+| --- | --- | --- | --- | --- |
+| 最も多い失敗は「手順の繰り返し」だった | 記録 1,642 件の 8 割強は 3 つの枠組みのもの | MAST v3 表 1。AG2 30＋206＋193＋168＝597、MetaGPT 30＋100×4＝430、ChatDev 30＋100×3＝330。計 1,357 件、1,357÷1,642＝82.6% | 表 1 の行を自分で足した（論文に印刷された値ではない。ノートに「表 1 から計算」と書いた） | 直した（条件を足した） |
+| 同上（ノート） | モデルは 2025 年前半までのもの、小さいモデルの記録も入る | 表 1 の LLM の列（GPT-4o、GPT-4、GPT-4o-mini、Claude-3.7-Sonnet、Qwen2.5-Coder-32B、CodeLlama-7b） | 表 1 を読んだ | 直した（条件を足した） |
+| 終わらない原因は、経緯を知らずに始め直すこと（ノート） | Anthropic の文は、実行中の障害からの再開の話 | 記事「Without effective mitigations, minor system failures can be catastrophic … When errors occur, we can't just restart from the beginning」 | 前後の文を読み直した | 直した（範囲を書いた） |
+| 状態は、会話でなくファイルに持つ | ファイルの名前（brief.md、ledger.md、report.md、run-1.log） | 付録 A の手順 3 の一覧 | 一覧と照らした。ノートに「付録 A の例」と書いた | 一致 |
+| 同上 | Anthropic と Magentic-One の仕組みは、ファイルとは限らない | Anthropic「external memory」、Magentic-One の台帳は指揮役が保つ記録（ファイルとは書いていない） | 本文を読み直した | 直した（注記とノートに断りを足した） |
+| 同じ会話を再開し、差分で指示する | 実機の条件：モデルは Claude Haiku 4.5、非対話。確かめたのは「再開して尋ねた」ことで、差分でのやり直しそのものではない | メモ 01a の追記（定義の `model` は `claude-haiku-4.5`、`--no-interactive`、「前に直した 4 か所を正しく挙げた」） | メモを読み直した | 直した（面は「再開して尋ねると」、ノートに条件） |
+| 同上 | 同じ作業ツリーで実行するのは本ガイドの決め。別の場所からの再開は未確認 | Kiro の文書は保存の単位（per-directory）を書くだけ。付録 A の 3.5【未検証】 | 文書と付録を読み直した | 直した（推論と公式の記述を分けた） |
+| 同上 | 再開しないとき：環境の不調のあと、会話の ID を取り出せないとき | 付録 A の 3.6（新しい会話で再実行）、3.3（取り出せなかったときは新しい会話で） | 付録と照らした。本ガイドの考え | 足した |
+| 同上（ノート） | Anthropic の記事には、新しい文脈へ引き継ぐやり方もある | 記事「agents can spawn fresh subagents with clean contexts while maintaining continuity through careful handoffs」 | 該当の段落を読んだ | 足した |
+| 回数の上限を決め、超えたら依頼を見直す | Magentic-One が数えるのは進展のない手番の数。作り直すのは指揮役で、人には上げない | 論文 3 章（counter、Orchestrator が inner loop を抜けて計画を直す） | 本文を読み直した | 直した（注記に「数えているもの」を書いた） |
+| 同上 | 巡の数え方：最初の依頼が巡 1。差し戻すたびに 1 つ進む | 付録 A の 3.4 の台帳の型（巡 1）、3.5 の例（run-2.log） | 付録と照らした。本ガイドの考え | 足した |
+| 後から原因を当てるのは難しい。だから、その場で書く | 53.5% と 14.2% は別の方法の最良値。GPT-4o での値 | 表 1 の説明「evaluated on the GPT-4o model」、本文「For agent-level accuracy, all-at-once outperforms … for step-level accuracy, step-by-step achieves the best performance」 | 表 1 と本文を読んだ | 直した（ノートと条件の注記） |
+| 同上 | その場で書く効果は未検証（本ガイドの考え） | 論文は、その場で書く場合と比べていない | 題・リード・右の見出し・根拠の行で書き分けた | 直した（題も変えた） |

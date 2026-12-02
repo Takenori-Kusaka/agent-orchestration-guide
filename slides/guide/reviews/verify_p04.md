@@ -73,3 +73,23 @@
 2. outline 4-5 は HULA を「計画だけ先に出させる」の証拠に置くが、HULA は計画の承認を置いた運用の記録で、計画を先に出す効果を比べていない。計画が 82% 通っても、コードが PR になったのは 25%。面には「計画が通っても、コードが通るとは限らない」と書いた
 3. メモ 05 は「計画で止めるのがいちばん安い」と HULA から結論しているが、論文はそう書いていない（本ガイドの読み）
 4. 4-1 の根拠（文書の記述）は同じ製品のサブエージェントと仲間のエージェントについてのもの。別の製品の CLI については一次資料の記述が無い
+
+## 点検（2026-12-03）のあとに直したこと・足したこと
+
+題を変えた枚：4-2 を 2 枚に分けた（「依頼書に書くのは 8 つ。まず、何をするかの 4 つ」「残りの 4 つは、どこで終わり、どう返すか」）、4-5「計画を先に出させても、検証は省けない」。上の表の 4-2・4-5 の行のうち、「6 つ」「本ガイドが足した 3 つ」に当たる記述は、下の行で置き換える。食い違いの 1 と 2 は、この直しで解いた。
+
+| スライドの題 | 事実・数 | 一次資料の URL と該当箇所 | 確かめ方 | 結果 |
+| --- | --- | --- | --- | --- |
+| 4-2（2 枚） | 型は 8 欄 | 付録 3.2 節の `brief.md` の型（目的と背景／完了条件／範囲／すでに決まっていること／参照／検証コマンド／作業量の目安と打ち切り／報告） | 見出しを数えた | 一致 |
+| 同 | 手引きの 5 つの問い | BP「Let Claude run without you」：「Does it know what done looks like?」「Can it check its own work?」「What's it allowed to touch?」「What stops it?」「Where does the result go, and who signs off?」 | 本文を読んだ | 一致 |
+| 同 | 手引きは、人が離れて動かす前の確かめ | BP：「Before you leave a task running on its own, it's worth going through these five questions」 | 本文を読んだ | 一致（メンバーへの当てはめは本ガイドの考え、と注記に書いた） |
+| 同（ノート） | 「何を触ってよいか」は権限の設定の話 | BP：「Permission rules, `dontAsk`, the sandbox, a worktree, the one branch it may push to」 | 本文を読んだ | 一致 |
+| 同 | 記事：作業量の規則 | MARS：「Agents struggle to judge appropriate effort for different tasks, so we embedded scaling rules in the prompts」 | 本文を読んだ | 一致（記事の規則は、上の段の指示に埋め込んだもの。依頼書の欄への対応づけは本ガイドの整理） |
+| 同 | 欄と公式の記述の対応（8 行） | 上の 2 つと MARS の 4 要素 | 1 行ずつ照らした | 本ガイドの整理（根拠の行に書いた）。「すでに決まっていること」だけ対応が無い |
+| 4-2 の 2 枚目 | 109 人のうち 14 人 | HULA：「we received responses from 109 participants」「14 participants noted that high efforts are required…」 | 本文を読んだ | 一致 |
+| 同（ノート） | 依頼書が 3,000 トークンなら境目は約 4.4 往復 | `verify_p03.md` の式で B = 3,000 | 4.40 | 一致 |
+| 4-1（ノート） | fork は会話を引き継ぐ例外 | SUB：「The exception is a fork, which inherits the parent conversation instead of starting fresh」 | 本文を読んだ | 一致 |
+| 4-5 | 82% も 25% も、次の段へ進めた割合 | HULA：「If a software engineer did not proceed to the next step in the HULA workflow, we considered the software engineer dropping out」 | 本文を読んだ | 一致 |
+| 同 | 読んだのは人 | HULA：「approved by practitioners」 | 本文を読んだ | 一致 |
+| 同（ノート） | 計画が課題の説明に合うと答えたのは 41% | HULA：「41% and 36% of the participants agreed that the change plans aligned with the issue description (Q3) and…(Q4)」 | 本文を読んだ | 一致 |
+| 同（注記） | 手引きも、複雑な作業は計画を先に | COSTS：「Use plan mode for complex tasks…preventing expensive re-work when the initial direction is wrong」 | 本文を読んだ | 一致（人が指示する場合、と面に書いた） |

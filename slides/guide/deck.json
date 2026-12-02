@@ -16,8 +16,8 @@
   "coverFigure": {
     "steps": [
       { "t": "人が頼む", "kind": "human" },
-      { "t": "リーダー", "kind": "machine" },
-      { "t": "メンバー", "kind": "machine" },
+      { "t": "作る", "kind": "machine" },
+      { "t": "確かめる", "kind": "machine" },
       { "t": "人が承認", "kind": "human" }
     ],
     "gates": 3

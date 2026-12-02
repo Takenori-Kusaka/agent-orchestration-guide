@@ -79,3 +79,26 @@
 | 9-7 | つなぎ方は、シェルから非対話で呼ぶ形に戻っている | つなぎ方は、シェルからの非対話の起動を基本にする | 流れを言うには根拠が足りない（公式の変更 1 つと体験談 3 件）。本ガイドの勧めの形にし、リードに根拠の数を書いた |
 
 9-3 の題「別のベンダーでも、誤りは似る」は変えていない。支えるのは要旨の「larger and more accurate models have highly correlated errors, even with distinct architectures and providers」で、面の 3 つ目の箇条にある。約 60% は全モデルの組の平均で、別のベンダーの組だけの値ではないことを、面の 2 つ目の箇条に書いた。
+
+## 点検の反映で確かめ直したこと（2026-12-03。点検 p09-review-2026-12-03.md への対応）
+
+上の表のうち、下の行は面の書き方を変えた。上の表の該当する行より、この表が新しい。
+
+| スライドの題 | 事実・数・用語 | 一次資料の URL と該当箇所 | 確かめ方 | 結果 |
+| --- | --- | --- | --- | --- |
+| 9-1 違うモデルを混ぜても、賢くなるとは限らない | 6 モデルを混ぜた構成は 59.1%（Li ほかによる再現）、最良の 1 モデルだけの構成は 65.7% | https://arxiv.org/html/2502.00674v1 Table 1「Mixed-MoA 2-Layer MoA (Wang et al., 2024a) 59.1」「Self-MoA … + WizardLM 65.7」 | 本文を取得して読んだ | 直した（差だけでなく実数を面に） |
+| 9-1 | 値は、採点役のモデルがつけた勝率 | 同・表の列名「LC Win Rate」 | 本文を読んだ | 直した。勝率の定義そのものは原典で確かめていない（列名まで） |
+| 9-2 Codex が Claude の下書きを見直すと、合格率は下がった | 下がった差の補正後の p は .046。見直しは 1 回。推論の設定は高 | https://arxiv.org/abs/2607.21656 要旨「p_BH=.046」、https://arxiv.org/html/2607.21656v1 「the reviewer is a different model, runs once」「All turns use high reasoning effort」 | 本文を取得して読んだ | 一致。題を、この 1 組の事実に直した |
+| 9-3 別の提供元のモデルでも、誤りは似る | 約 60% は 71 モデル（HELM）の側、42.3% は 349 モデル（Hugging Face）の側 | https://arxiv.org/html/2506.07962v1 序論「349 LLMs … on a HuggingFace leaderboard, 71 LLMs … on the Helm leaderboard」 | 本文を取得して読んだ | 直した（前の版はリードで「350 を超えるモデル」と約 60% を並べていた。誤り） |
+| 9-3 | 同じ提供元であることの上乗せは 2〜7 ポイント | 同 Table 1「Same Company 0.066（HuggingFace）、0.022（Helm）」、切片 0.398、0.602 | 本文を読んだ | 一致（6.6 ポイントと 2.2 ポイントを「2〜7」と書いた） |
+| 9-4 役ごとに、モデルの強さを配る | Anthropic の記事は、強いモデルが小さいモデルへ任せる形の逆だと書く | https://claude.com/blog/the-advisor-strategy 「This inverts a common sub-agent pattern, where a larger orchestrator model decomposes work and delegates to smaller worker models」 | 本文を読んだ | 直した（面に「形は逆」） |
+| 9-5 メンバーに使える CLI は、非対話の起動と再開で比べる | Gemini CLI は、無料と Google One の利用者には 2026-06-18 に Antigravity CLI へ置き換えられた | https://geminicli.com/docs/cli/cli-reference 上部「Unpaid tier and Google One users: Gemini CLI was replaced by Antigravity CLI on June 18th, 2026」、https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli 「On June 18, 2026 … will stop serving requests for Google AI Pro and Ultra, as well as those using it free of charge」 | 2 つのページを取得して読んだ | 直した（面に出した） |
+| 9-5 | Copilot：値なしの `--resume` は `-p` の下でエラーで終わる場合がある。`--resume=SESSION-ID` か `--continue` を使う | https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference 「Bare --resume (no value) shows an interactive session picker, which requires a TTY … under -p … the CLI exits with an error … pass an explicit --resume=SESSION-ID or use --continue」 | ページを取得して読んだ | 直した（面は `--resume=<ID>`） |
+| 9-5 | Codex・Gemini に、起動時に主の役を選ぶ指定（`--agent`）は、公式の一覧に無い。定義はサブエージェント用 | https://learn.chatgpt.com/docs/cli/reference 、https://geminicli.com/docs/cli/cli-reference （どちらも全文に `--agent` が無い）。https://geminicli.com/docs/core/subagents/ 「operate within your main Gemini CLI session」、https://learn.chatgpt.com/docs/agent-configuration/subagents | 取得した全文を検索した | 直した（「未確認」をやめ、確かめたとおりに書いた） |
+| 9-5 | Claude Code の非対話の再開は `--resume <ID>` | https://code.claude.com/docs/en/cli-reference （`--resume`）。「ID が要る」の一文は、点検の引用（headless のページ）による | cli-reference は自分で読んだ。headless の該当の一文は自分では見つけていない | 点検の確認に依る |
+| 9-5 | 表から外した指定：`--continue`（Claude Code、Copilot）、`--resume`（Kiro）、`--trust-all-tools`（Kiro） | 上の表の 9-5 の行 | ― | 量の上限のために外した（抜粋） |
+| 9-7 つなぎ方は、シェルからの非対話の起動を基本にする | Kinney の記事は 2026-06-04。MCP から始めることも勧めている | https://stevekinney.com/writing/codex-as-a-second-opinion 「June 4, 2026」「This is probably where you should start too. Just add Codex as an MCP server」 | 本文を取得して読んだ | 一致（ノートに書いた） |
+| 9-7 | PowerShell の `timeout` は別のコマンド | ― | 一次資料は開いていない（Windows の一般の知識。点検 A22 の指摘による） | 面に書いた。実機では確かめていない |
+| 9-8 Kiro CLI で確かめたこと | 定義はグローバルの場所。打ち切りは 6 秒。`--agent` と `--resume-id` の併用は未確認 | `research/notes/01a_kiro-cli-local-check.md` の追記 | 読んだ | 一致 |
+
+題の変更（点検の反映）：Part の名「モデルと CLI の組み合わせ」、9-2「Codex が Claude の下書きを見直すと、合格率は下がった」、9-3「別の提供元のモデルでも、誤りは似る」、9-6「提供元を分けるのは、枠の実利と検査があるとき」。9-4 と 9-7 は、種類を流れの図に変えた。採否は `p09-review-2026-12-03-response.md`。

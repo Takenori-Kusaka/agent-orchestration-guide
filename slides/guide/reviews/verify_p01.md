@@ -19,6 +19,8 @@
 | 1-3 あとまで響くのは… | 長い出力は、セッションの残りのあいだ付いて回る | bp：「Keeping long output, like a full test run or a wide search, out of your main conversation, where it would otherwise ride along for the rest of the session」 | 本文を読んだ | 一致 |
 | 1-3 | 書き込み 1.25 倍、読み出し 0.05 倍（Opus 5.5） | pricing：Opus 5.5 は入力 $4、5 分の書き込み $5、キャッシュの読み出し $0.20。注 2「0.05x the base input price」 | 表と注を読んだ | 一致 |
 | 1-3 | 2 万 × 1.25＝2.5 万、2 万 × 0.05＝1,000、50 往復で 5 万、25 往復で同じ量 | 計算（1.25 ÷ 0.05＝25） | 自分で計算した | 一致（本ガイドの試算。試算（例示）の注記つき） |
+| 1-3 | 1 時間の書き込みは 2 倍。定額の契約で枠の内側なら、主の会話は既定 1 時間。2 万 × 2＝4 万、2 ÷ 0.05＝40 往復、30 往復では 3 万で届かない | pricing のキャッシュの倍率の表（1-hour cache write 2x）。cache「Which TTL each request gets」の表（Main conversation／Claude subscription, within plan usage：One hour） | 本文を読み、自分で計算した | 直した（点検 A1。1.25 倍を仮定として面に書き、2 倍の値を並べた） |
+| 1-2 | 30 往復では約 1.6 倍 | 289 ÷ 180＝1.61 | 計算 | 一致（点検で足した） |
 | 1-3 | キャッシュが切れると、次の 1 通で文脈の全体を処理し直す | costs Cache misses：「your first message after a break longer than the cache lifetime misses the cache and reprocesses your full context」 | 本文を読んだ | 一致 |
 | 1-3 注記 | テストの出力を末尾 100 行に絞る例 | costs「Offload processing to hooks and skills」：「This PreToolUse hook trims test output to its last 100 lines」 | 本文を読んだ | 一致 |
 | 1-4 並列のセッションは… | サブエージェントの消費も、主の会話と同じ利用に数える | bp：「every subagent sends its own requests and they count against the same usage as your main conversation」 | 本文を読んだ | 一致 |
@@ -30,12 +32,16 @@
 | 1-4 ノート | 並列で何倍の速さで減るか、という数は文書に無い | costs、H-cc を読んだ | 見つからなかった | 一致（数は書いていない） |
 | 1-5 消費は…測れる | /usage：セッションのトークン（モデル別）、枠の使用率の棒、サブエージェントなどの割合 | costs「Using the /usage command」（Usage by model の例）、「Plan usage breakdown」Attribution | 本文を読んだ | 一致 |
 | 1-5 | 割合はその端末の履歴からの概算。金額は定価での見積もり | costs：「approximate and computed from local session history on this machine」「computes the dollar figure locally from token counts at list price」 | 本文を読んだ | 一致 |
-| 1-5 | ステータスライン：5 時間と 7 日の枠の使用率とリセットの時刻。Pro・Max・Ultra などで、最初の応答のあと | status：`rate_limits.five_hour／seven_day` の `used_percentage`・`resets_at`。「appears only for claude.ai Pro, Max, and Ultra subscribers, or behind a Claude apps gateway… only after the first API response」 | 表と注を読んだ | 一致（Team・Enterprise は対象に書かれていない。面は「Pro・Max・Ultra の契約など」とした） |
+| 1-5 | ステータスライン：5 時間と 7 日の枠の使用率とリセットの時刻。Pro・Max・Ultra などで、最初の応答のあと | status：`rate_limits.five_hour／seven_day` の `used_percentage`・`resets_at`。「appears only for claude.ai Pro, Max, and Ultra subscribers, or behind a Claude apps gateway… only after the first API response」 | 表と注を読んだ | 直した（点検 A3。面は「個人向けの Pro・Max・Ultra で出る。Team・Enterprise は記載なし」。Team などは Settings > Usage の棒で見る：H-best 7 節） |
 | 1-5 | OpenTelemetry：`claude_code.token.usage`、属性 `session.id`・`model`・`query_source`（main・subagent ほか）・`type`（input・output・cacheRead・cacheCreation） | mon「Available metrics and events」の表、Standard attributes、Token counter、Cost counter | 本文を読んだ | 一致 |
 | 1-5 | 環境変数で有効にし、送り先を用意する | mon Quick start（`CLAUDE_CODE_ENABLE_TELEMETRY=1`、`OTEL_METRICS_EXPORTER`、`OTEL_EXPORTER_OTLP_ENDPOINT`） | 本文を読んだ | 一致 |
-| 1-5 ノート | 自分で名付けたエージェントは既定で custom | mon Cost counter：`agent.name`「Other user-defined agent names are replaced with "custom"」 | 本文を読んだ | 一致 |
+| 1-5 ノート | 自分で名付けたエージェントは既定で custom | mon Cost counter：`agent.name` | 本文を読んだ | 載せるのをやめた（点検のあと、ノートの字数のため外した） |
 | 1-5 ノート・根拠の行 | 書籍：入力・出力別のトークン使用量を指標に挙げる | `research/notes/10` 対応表 Part 1 の 10.1（表 10-1、p.224） | 対応表を読んだ | 一致 |
 | 1-6 週の枠は… | 5 時間の枠と週の枠。週の枠は全モデル共通、アカウントごとの決まった時刻に戻る。一部のプランに Fable 用の週の枠 | H-limits「What are usage limits?」「How do weekly limits work?」、H-pro、H-max | 本文を読んだ | 一致 |
+| 1-6 | 確認済みの Ultra には 5 時間の枠が無い。Max・Ultra には Fable 用の週の枠が別にある | H-ultra「Verified Ultra accounts don't have a five-hour limit」。H-cc「Max and Ultra plans also have a separate weekly limit for Fable」 | 本文を読んだ | 直した（点検 A2・A4。面に足した） |
+| 1-6 ノート | ステータスラインで Fable 用の枠が取れるとは書かれていない | status の `rate_limits`：`five_hour`・`seven_day`・`spend_limit` だけ | 表を読んだ | 一致 |
+| 1-4 ノート | 同じ製品を API の課金で動かすと、定額の枠とは別になる | H-cc：API のクレジットでの利用は「billed at standard API rates (distinct from Pro/Max/Ultra plan pricing)」 | 本文を読んだ | 一致（点検 A9 で足した） |
+| 1-5 | ステータスライン＝画面の下に常に出す 1 行 | status の冒頭「a customizable bar at the bottom of Claude Code」 | 本文を読んだ | 一致（言い換え） |
 | 1-6 | Max は Pro の 5 倍（5 時間ごと・週ごと）、Ultra は週に Pro の 10 倍 | H-max：「five times the Pro plan's usage every five hours and every week」。H-ultra：「10 times the Pro plan's usage every week」 | 本文を読んだ | 一致 |
 | 1-6 | 使用率と戻る時刻は、設定の画面とステータスラインで見られる | H-best 7 節（Settings > Usage）、status | 本文を読んだ | 一致 |
 | 1-6 | 枠の絶対量と、数え方の重みは書かれていない | H-pro・H-max・H-ultra・H-limits・H-best・H-cc・costs を全文読み、数と重みを探した。H-pro は「The number of messages you can send will vary…」とだけ書く | 見つからなかった | 題を直した（outline の「公表されていない」→「割合でしか見えない」。面は「2026-12 に調べた公式のページには書かれていなかった」） |

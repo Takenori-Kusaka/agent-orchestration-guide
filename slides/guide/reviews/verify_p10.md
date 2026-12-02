@@ -103,3 +103,42 @@
 | 10-8 | コードは 2 社に出る。規約とデータの扱いを先に確かめる | 2 社それぞれの学習利用と規約を、人が確かめる | 読めていない規約を面に書いた |
 | 10-9 | 国内外の指針も、権限を絞り人が関わる形を挙げる | 指針は権限の絞り込みと人の関与を挙げる。義務は一部だけ | 題の「求めている」を変えた |
 | 10-10 | 聞かせる場所を絞り、境界で守る | 聞かせる場所を絞り、境界で守り、詰まったら止まる | ― |
+
+## 点検の反映（2026-12-03）で足した行・直した行
+
+点検（`p10-p11-review-2026-12-03.md`）のあと、囲う仕組みを比べる枚を 1 枚足した。番号は、10-7 が新しい枚、もとの 10-7〜10-10 が 10-8〜10-11 になった。上の表の番号は、反映の前のもの。10-9 の題は「国内外の指針は、人が監督できる形を挙げる」、10-3 の題は「人が決めるのは、入口と 4 つの場合」に変えた。
+
+| スライドの題（反映後の番号） | 事実・数・用語 | 一次資料の URL と該当箇所 | 確かめ方 | 結果 |
+| --- | --- | --- | --- | --- |
+| 10-1 | 17% は、実際の行き過ぎた操作 52 件での値（ノート） | https://www.anthropic.com/engineering/claude-code-auto-mode 結果の表「Real overeager n=52」「17% FNR」（点検 A2 の指摘） | 本文を読み直した（17% の箇所） | 直した（条件を足した） |
+| 10-2 守るのは、承認ではなく境界 | 囲うのはシェルのコマンドだけ。ファイルの道具・MCP・フックは外 | https://code.claude.com/docs/en/sandboxing 「The sandbox covers shell commands only. Claude's file tools, MCP servers, and hooks run outside it」 | 文書を読み直した | 直した（図の箱と添え書き） |
+| 10-2 | 既定は無効 | 同「The sandbox is off by default」 | 文書を読み直した | 直した（注記に足した） |
+| 10-2 | 聞かずに実行されるのは、自動で許す設定を選んだとき | 同「Sandboxed commands still go through the regular permission flow unless you choose auto-allow mode」 | 文書を読み直した | 直した（箱を「設定すれば」に） |
+| 10-2 | 93% の記事は、サンドボックスを「安全だが手入れが要る」と書く | https://www.anthropic.com/engineering/claude-code-auto-mode 「Sandboxing is safe but high-maintenance: each new capability needs configuring, and anything requiring network or host access breaks isolation」 | 本文を読み直した | 直した（注記に足した） |
+| 10-2 | 題「守るのは、承認ではなく境界」 | 一次資料の文ではない | ― | 本ガイドの読み、とリードと根拠の行に書いた |
+| 10-3 人が決めるのは、入口と 4 つの場合 | 4 つの場合の中身 | 付録 A の 3.7 節の表「人に聞く」5 行。`p08.mjs` の 8-6 の 4 つと同じ。3 行目（依存の追加・更新、削除、履歴の書き換え）は 1 つ目の例に入れた | 付録 A と 8-6 を読んだ | 直した（Part 8・付録 A とそろえた） |
+| 10-4 | 環境変数と GitHub・npm のトークンは、スクリプトが直接取った。AI は、ほかのファイル探しに使われた | https://www.wiz.io/blog/s1ngularitys-aftermath 「The malware directly extracted environment variables, as well as GitHub and npm tokens … also abused locally configured AI CLIs to identify additional files for exfiltration」 | 本文を読み直した | 直した（箇条と要点） |
+| 10-4 | AI での持ち出しの成功は 4 分の 1 未満 | 同「AI only exfiltrated data successfully in under a quarter of cases」 | 本文を読み直した | 直した（「多かった」を数に） |
+| 10-4 | q は Amazon Q の CLI | 同「popular AI CLIs (Claude, Gemini, and Amazon Q)」 | 本文を読み直した | 足した。「Kiro CLI の前身」は確かめていないので書いていない |
+| 10-4 | 約 4 時間は主なパッケージ（2 つは翌朝まで） | 勧告「@nx/key and @nx/enterprise-cloud … removed … as of 6:20 AM EDT」 | 勧告を読み直した | 直した（「主なパッケージ」） |
+| 10-5 | 当事者の説明（ABC News の引用）は、注記の 1 つだけに使う。「9 秒」「30 時間」「モデルの名前」は提供元の報告に無く、当事者の説明だけなので載せない | ABC News の記事には有る | ― | 基準を書いた（点検 A17） |
+| 10-6 | Kiro：すべて自動承認は、規則が禁じていない操作を信頼する | https://kiro.dev/docs/permissions 「A deny rule in any scope blocks the action regardless of allow rules elsewhere」（上の表の引用のうち、サブエージェントの段落の文は使わない） | 文書を読み直した | 直した（引用を替えた） |
+| 10-6 | 実機で止まったのは 2 種類（害のないコマンドの実行、`.env` の読み取り） | メモ 01a の追記の表「deny の効き」 | メモを読んだ | 足した |
+| 10-7 コマンドを囲う仕組みは、メンバーの側にもある | Kiro：囲うのはシェルのコマンドと子プロセス。組み込みのファイルの道具と遠隔の MCP は外 | https://kiro.dev/docs/sandbox 「Inside the sandbox: Terminal commands the agent runs, and every child process」「Outside the sandbox: … Built-in file tools … Remote HTTP and SSE MCP servers」 | 文書（.md）を読んだ | 一致 |
+| 10-7 | Kiro：CLI 2.31 以降のローカルの V3 の会話で使える。既定は無効 | 同「available in Kiro IDE 1.3 and later, and in Kiro CLI 2.31 and later local V3 sessions. It is off by default」 | 文書を読んだ | 一致（面では「V3」を外し、ノートに書いた） |
+| 10-7 | Kiro：macOS・Linux・Windows。Windows は管理者での初回の設定が要る | 同「Platform requirements」の表「Windows: One administrator setup before COMMON_DEPENDENCIES or DEFAULT_ALLOWED can run commands … In Kiro CLI, run /sandbox setup. DEFAULT_BLOCKED works before setup」 | 文書を読んだ | 一致（通信をすべて止める設定は設定の前でも動く、は面に書いていない） |
+| 10-7 | Kiro：`/sandbox` か `sandbox.json` で有効にする。非対話は `--sandbox` で、囲えないときは始める前に止まる。指定しないと警告だけで続行 | 同「Headless V3 sessions read the same global and project sandbox.json files」「With --sandbox, the run fails before the task starts when the command sandbox cannot activate」「Without a sandbox requirement, a failed activation warns and continues」 | 文書を読んだ | 一致 |
+| 10-7 | Kiro の文書も、隔離の保証ではないと書く | 同「The sandbox reduces what a command can do; it is not a guarantee of isolation. … keep deny rules」 | 文書を読んだ | 一致 |
+| 10-7 | Kiro の囲いの実機での動き | 試していない（メモ 01a に無い） | ― | 「未検証」と面に書いた |
+| 10-7 | Claude Code：`/sandbox` か、設定の `sandbox.enabled` で有効にする | https://code.claude.com/docs/en/sandboxing 「To turn it on, run /sandbox in a session … or set sandbox.enabled to true」 | 文書を読んだ | 一致 |
+| 10-8 「マージは人」は… | 非公開のリポジトリでは、有料のプランが要る | https://docs.github.com/…/about-protected-branches 「Protected branches are available in public repositories with GitHub Free … in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise」 | 文書を読み直した | 直した（注記に足した） |
+| 10-8 | 1 人のリポジトリでは、必須の承認を満たせない（ノート） | 上の「作者は自分の PR を承認できない」からの帰結 | ― | 本ガイドの読み。トークンからマージの権限を外せるかは確かめていないので、「権限を絞ったトークンが中心」とだけ書いた |
+| 10-9 コードは 2 社に出る… | Kiro：改善の例にモデルの学習を挙げる。有料でも個人のログインは対象 | https://kiro.dev/docs/privacy-and-security/data-protection 「Users that have a paid Kiro subscription and access it through a social login provider … or through AWS Builder ID are considered individual subscribers」「… for de-bugging, or for model training」 | 文書を読み直した | 直した（面に書いた） |
+| 10-9 | 第三者の自動化の仕組みを経由する利用は不可（面に出した） | https://kiro.dev/pricing （上の表の行と同じ文） | ― | 直した（ノートから面へ） |
+| 10-9 | Kiro で選ぶモデルによって、データの扱いが変わるか | 確かめていない | ― | 「確かめていない」とノートに書いた |
+| 10-10 国内外の指針は、人が監督できる形を挙げる | AI 事業者ガイドライン：人がコントロールできる制御可能性を確保する（安全性の項） | 本編 PDF 共通の指針 2）安全性「…必要に応じて定期的かつ客観的なモニタリング及び対処も含めて人間がコントロールできる制御可能性を確保する」 | PDF を読み直した | 直した（公平性の項の文と入れ替えた） |
+| 10-10 | 同：別添は、エージェントが人の意図しない注文やファイル削除をする可能性にふれる（ノート） | 別添 PDF 別添 1「AI エージェントの場合、自律的な動作の中で人間の意図しない商品の注文やファイル削除等の動作を行う可能性がある」 | PDF を読んだ | 一致 |
+| 10-10 | 題：4 つの文書に共通するのは、人が監督・承認できる形。権限を絞ると書くのは OWASP | 上の表の 4 つの文書の行 | ― | 直した（題から「権限を絞り」を外した） |
+| 10-10 | EU 第 14 条の適用の時期 | artificialintelligenceact.eu のページ上部に「Comes into force 2 December 2027 … / 2 August 2028 …」の表示がある。EUR-Lex の原文は開けていない | 転載のページを読んだ | 時期は書かず、「適用の時期は未確認」と面に書いた |
+
+足した行：30 行（合わせて 90 行）。
