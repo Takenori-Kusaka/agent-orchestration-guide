@@ -40,8 +40,8 @@ export default (L) => {
     L.T(s, '要約の評価。OpenAI と Meta の 3 つのモデル。見分ける力を微調整で変えた実験では、その力が強いほど、ひいきも強かった（Panickssery ほか）', { x: X, y: y0 + 1.45, w: cw, h: 0.95, fontSize: 13, color: K.muted, margin: 0, valign: 'top' });
     s.addShape(SH.LINE, { x: 6.65, y: y0, w: 0, h: 2.4, line: { color: K.line, width: 0.75 } });
     L.T(s, '自分の誤りは直しにくい', { x: 6.95, y: y0, w: cw, h: 0.36, fontSize: 12, bold: true, color: K.muted, margin: 0 });
-    L.T(s, '同じ誤りでも、自分の出力にあると、正解にたどり着く割合が相対で平均 64.5% 低かった', { x: 6.95, y: y0 + 0.4, w: cw, h: 0.95, fontSize: 19, bold: true, color: K.machine, margin: 0, valign: 'top' });
-    L.T(s, '誤りを人が入れ、モデルの発言として置いた設定。推論型でない 14 のモデル。著者は、実際の利用での頻度の推定ではないと断る（Tsui）', { x: 6.95, y: y0 + 1.45, w: cw, h: 0.95, fontSize: 13, color: K.muted, margin: 0, valign: 'top' });
+    L.stat(s, { x: 6.95, y: y0 + 0.3, w: cw, value: '64.5%', label: '同じ誤りが自分の出力にあるとき、正解にたどり着く割合が下がった幅（相対。平均）', size: 54, vh: 0.95, lh: 0.55, lsize: 13.5 });
+    L.T(s, '誤りを人が入れ、モデルの発言として置いた設定。推論型でない 14 のモデル。著者は、実際の利用での頻度の推定ではないと断る（Tsui）', { x: 6.95, y: y0 + 1.9, w: cw, h: 0.55, fontSize: 12, color: K.muted, margin: 0, valign: 'top' });
     L.note(s, 'warn', 'どちらもコードの検証の測定ではない。推論型（答える前に考える過程を出すモデル）では、盲点は小さかった', { x: X, y: 4.6, w: W, h: 0.72, size: 13, label: '条件' });
     L.note(s, 'key', 'だから合否は、書いた本人の申告でなく、別の者の確認と実行結果で決める（本ガイドの考え。類推による）', { x: X, y: 5.42, w: W, h: 0.72, size: 13 });
   }
