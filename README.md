@@ -2,6 +2,8 @@
 
 新任のテックリーダーに向けた、根拠つきのスライド資料（113 枚、2026 年 12 月時点）と、Claude Code に渡して使う指示書。
 
+- Web 版（発表者ノートつき）：<https://takenori-kusaka.github.io/agent-orchestration-guide/>
+- Docswell：<https://www.docswell.com/s/takenori_kusaka/58NXNY-2026-12-03-090834>
 - スライド（PDF）：[slides/agent-orchestration-guide.pdf](slides/agent-orchestration-guide.pdf)
 - スライド（PowerPoint、発表者ノートつき）：[slides/agent-orchestration-guide.pptx](slides/agent-orchestration-guide.pptx)
 - 付録 A　指示書：[appendix/A_leader-member-instructions.md](appendix/A_leader-member-instructions.md)（Claude Code のセッションをリーダーに格上げし、実作業を Kiro CLI のメンバーへ任せる構成へ移すための、移行手順とリーダーの行動規範）

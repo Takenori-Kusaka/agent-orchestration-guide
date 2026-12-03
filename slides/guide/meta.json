@@ -2,7 +2,7 @@
   "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は scripts/slides/meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(docs/slides.md 2 章)",
   "topic": "guide",
   "title": "AI コーディングエージェントの階層オーケストレーション",
-  "status": "ready",
+  "status": "published",
   "slides": 113,
   "parts": [
     {
@@ -99,9 +99,9 @@
     "changes": ""
   },
   "docswell": {
-    "url": null,
-    "id": null,
-    "publishedAt": null,
+    "url": "https://www.docswell.com/s/takenori_kusaka/58NXNY-2026-12-03-090834",
+    "id": "58NXNY",
+    "publishedAt": "2026-12-03",
     "replacedAt": null
   },
   "export": {
