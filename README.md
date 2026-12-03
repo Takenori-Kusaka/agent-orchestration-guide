@@ -6,11 +6,11 @@
 - Docswell：<https://www.docswell.com/s/takenori_kusaka/58NXNY-2026-12-03-090834>
 - スライド（PDF）：[slides/agent-orchestration-guide.pdf](slides/agent-orchestration-guide.pdf)
 - スライド（PowerPoint、発表者ノートつき）：[slides/agent-orchestration-guide.pptx](slides/agent-orchestration-guide.pptx)
-- 付録 A　指示書：[appendix/A_leader-member-instructions.md](appendix/A_leader-member-instructions.md)（Claude Code のセッションをリーダーに格上げし、実作業を Kiro CLI のメンバーへ任せる構成へ移すための、移行手順とリーダーの行動規範）
+- 付録 A　指示書：[appendix/A_leader-member-instructions.md](appendix/A_leader-member-instructions.md)（Claude Code のセッションをリーダーに格上げし、手を動かす作業を Kiro CLI のメンバーへ任せる構成へ移すための、移行手順とリーダーの行動規範）
 
 ## 何の資料か
 
-役割ごとに並列で動く AI コーディングエージェントのセッション（例：Claude Code）を、「リーダー（依頼・検証・引き渡し）」と「メンバー（別の契約の利用枠で実作業）」の階層に組み替える。利用枠の消費と成果物の品質を両立させるための、**設計と運用の判断の材料**をまとめた。
+役割ごとに並列で動く AI コーディングエージェントのセッション（例：Claude Code）を、「リーダー（頼む・確かめる・渡す）」と「メンバー（別の契約の利用枠で手を動かす作業）」の階層に組み替える。利用枠の消費と成果物の品質を両立させるための、**設計と運用の判断の材料**をまとめた。
 
 マルチエージェント一般の解説ではない。公式文書・論文・公開された事例を根拠に、「何を任せ、何を任せないか」「リーダーは何を確かめるか」「やり直しをどう収束させるか」「人はどこで関わるか」を扱う。
 
