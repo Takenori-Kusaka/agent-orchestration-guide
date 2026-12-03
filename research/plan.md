@@ -87,3 +87,7 @@
 - 2026-12-03（続き 4）：依頼者からスライドの作り方に 7 つの指摘（辿れる出典、キーメッセージ、メリハリ、ペルソナのスキル、言い回し、ラベル、語の選び方）。規則を tech-study-kit と publishing-hub に反映し、このリポジトリの docs-src/ にも複製。ペルソナは tech-study-kit の `.claude/skills/persona-new-tech-lead`・`persona-multi-agent-operator`（題材ごとに作らない）。Part 2 を 7 点で書き直した試作 3 版（slides/guide/deck/p02.mjs、一覧は research/preview/p02-v3-sheet.png）。Docswell は 5-4 の題を直した版が未公開のまま（差し替えは依頼者の操作待ち）
 
 - 次：試作 3 版と語の変更（文脈→コンテキスト、往復→ターン、巡→回）の承認 → 用語表（plain-terms.md：決めた語・決めた言い回し・面に書かないラベル）→ 残り 11 Part を同じ規則で書き直す（Part ごとに別の担当、ペルソナを読み込む）→ ペルソナによる読者役の点検と照合 → 見た目の点検 → 書き出し → Pages と Docswell の差し替え → 付録 A と記事の語を合わせる（記事は publishing-hub で別の PR）
+- 2026-12-03〜04（続き 5）：試作 3 版と語の変更の承認。用語表（slides/guide/plain-terms.md）。全 12 Part を 3 版に書き直し（114 枚。書き手 6、Part 2 は取りまとめ役）。点検 2 回（ペルソナを読み込んだ読者役、2 版との照合）。1 回目：言えない・価値が残らない 8 枚、誤り 1、不正確 19 → 2 回目：0 枚、不正確 4 → 反映。公開：GitHub と Pages に push（3 版）、Docswell を同じ URL で 3 版に差し替え（表示中を確認）。付録 A 版 0.6（語だけを本編に合わせた）。ペルソナは tech-study-kit の `.claude/skills/persona-*`（題材ごとに作らない）
+- 記事：publishing-hub の PR #99 はマージ済み（Zenn・Qiita・note・SNS 公開）。語を 3 版に合わせる直しを、ブランチ fix/agent-orchestration-terms で作業中（SNS は投稿済みのため変えない）
+
+- 次：記事 3 本の直しの査読（原稿ごとに事実の査読と読者役）→ 記録 → PR（マージは依頼者）→ Teams の共有文 → tech-study-kit に教訓を足す。残っている限界（規約の本文、Windows でのサンドボックス、メンバーの側の費用）は、依頼者の判断で対応しない
