@@ -3,7 +3,7 @@
   "topic": "guide",
   "title": "AI コーディングエージェントの階層オーケストレーション",
   "status": "published",
-  "slides": 113,
+  "slides": 114,
   "parts": [
     {
       "file": "deck/p00.mjs",
@@ -13,7 +13,7 @@
     {
       "file": "deck/p01.mjs",
       "section": "Part 1 利用枠はなぜ 2 日で尽きるのか",
-      "slides": 8
+      "slides": 9
     },
     {
       "file": "deck/p02.mjs",
@@ -67,7 +67,7 @@
     }
   ],
   "source": {
-    "sha256": "72db9b0690071849338e0dbf4bc359fec86486d9c54a637b44003e8f071da0a4",
+    "sha256": "8b1bfdc23779db5852e288e10a58d44c804bdece611d365ac60c08cf6a38ba4f",
     "files": [
       "deck.json",
       "deck/p00.mjs",
@@ -106,8 +106,8 @@
   },
   "export": {
     "at": "2026-12-03",
-    "sourceSha256": "72db9b0690071849338e0dbf4bc359fec86486d9c54a637b44003e8f071da0a4",
-    "slides": 113,
-    "pdfSha256": "a78daa02148d80fd7c99eedc3b3fef2b9b87802c3718812dbe3dab2dc08b050b"
+    "sourceSha256": "8b1bfdc23779db5852e288e10a58d44c804bdece611d365ac60c08cf6a38ba4f",
+    "slides": 114,
+    "pdfSha256": "2f63d50f53ca436ee05a257aa8d112e0125172595f57339e94a56a4610c26854"
   }
 }
