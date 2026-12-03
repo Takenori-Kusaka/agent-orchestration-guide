@@ -114,3 +114,5 @@
 | 9-8 | 禁止の規則は、再開した会話の中で試した | `research/notes/01a` 追記「`deny` の効き（再開した会話で）」 | 読んだ | 一致（面に足した） |
 
 追記（2026-12-03）：9-8 の題を、取りまとめ役の指示で「Kiro CLI では、起動・再開・禁止の規則が 1 回ずつ働いた」にした（前の題「Kiro CLI で確かめたこと」。outline と違う）。支えるのは面の表の 1〜3 行目。条件（1 回ずつ、Windows 11、版 3.8.1、無料プラン、小さな課題）はリードにある。
+| 9-1（3 版の点検で追記） | 勝率は、GPT-4（gpt-4-1106-preview）の応答と比べて、GPT-4 系の評価のモデルが良いと判定した割合（長さの偏りを抑えた値） | https://arxiv.org/html/2406.04692 3.1 Setup「Each model's response is directly compared against that of the GPT-4 (gpt-4-1106-preview), with a GPT-4-based evaluator…length-controlled (LC) win rates」 | 本文を読んだ（2026-12-03、取りまとめ役） | 一致。面に書いた |
+| 9-7（同上） | --v3 は、スクリプトでは毎回明示するよう公式が勧める指定 | Kiro CLI の公式の文書（調査の記録にある「スクリプトでは毎回 --v3 か --v2 を明示する」） | 調査の記録を読んだ | 一致 |

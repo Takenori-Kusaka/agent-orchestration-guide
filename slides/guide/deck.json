@@ -22,5 +22,5 @@
     ],
     "gates": 3
   },
-  "reader": { "knownTerms": ["CLI", "API", "PR", "AI"] }
+  "reader": { "knownTerms": ["CLI", "API", "PR", "AI", "GPT-4"] }
 }
