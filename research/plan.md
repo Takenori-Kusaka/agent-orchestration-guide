@@ -83,3 +83,7 @@
 - 次（旧）：試作の承認 → 書籍の対応表（notes/10）→ 量産（Part ごとに別の担当）→ 読者役の点検と照合 → 見た目の点検 → 公開
 
 - 次：書き手の報告を受ける → 組み立てと見た目の検査（PowerPoint は取りまとめ役だけ）→ 読者役の点検と一次資料との照合（別の担当）→ 反映 → 書き出し → 公開の確認
+- 2026-12-03（続き 3）：量産（113 枚）、点検 2 回、図への作り替え、書き出し、公開（GitHub、Pages、Docswell）。付録 A 版 0.5。記事 4 媒体（publishing-hub の PR #99、マージ済み。Qiita・note は公開を確認）
+- 2026-12-03（続き 4）：依頼者からスライドの作り方に 7 つの指摘（辿れる出典、キーメッセージ、メリハリ、ペルソナのスキル、言い回し、ラベル、語の選び方）。規則を tech-study-kit と publishing-hub に反映し、このリポジトリの docs-src/ にも複製。ペルソナは tech-study-kit の `.claude/skills/persona-new-tech-lead`・`persona-multi-agent-operator`（題材ごとに作らない）。Part 2 を 7 点で書き直した試作 3 版（slides/guide/deck/p02.mjs、一覧は research/preview/p02-v3-sheet.png）。Docswell は 5-4 の題を直した版が未公開のまま（差し替えは依頼者の操作待ち）
+
+- 次：試作 3 版と語の変更（文脈→コンテキスト、往復→ターン、巡→回）の承認 → 用語表（plain-terms.md：決めた語・決めた言い回し・面に書かないラベル）→ 残り 11 Part を同じ規則で書き直す（Part ごとに別の担当、ペルソナを読み込む）→ ペルソナによる読者役の点検と照合 → 見た目の点検 → 書き出し → Pages と Docswell の差し替え → 付録 A と記事の語を合わせる（記事は publishing-hub で別の PR）
