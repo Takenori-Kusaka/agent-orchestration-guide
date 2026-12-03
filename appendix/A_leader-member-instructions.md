@@ -634,6 +634,6 @@ Claude Code の公式の手引きには、人が Claude に作業を頼む場面
 - 役割ごとの受け入れ基準の背景 → `research/notes/05_role-teams-and-quality-gates.md`
 - 任せる・任せないの境目の試算 → `research/notes/06_token-economics.md`
 - 権限、封じ込め、公開された事故 → `research/notes/07_human-oversight-and-permissions.md`
-- ガイド本編（スライド 113 枚）と、一次資料で確かめた記録 → `slides/agent-orchestration-guide.pdf`、`slides/guide/reviews/`（調査メモは初版で、誤りと「未確認」が残る。数字と引用は、スライドの側で一次資料に当たり直した）
+- ガイド本編（スライド 114 枚）と、一次資料で確かめた記録 → `slides/agent-orchestration-guide.pdf`、`slides/guide/reviews/`（調査メモは初版で、誤りと「未確認」が残る。数字と引用は、スライドの側で一次資料に当たり直した）
 
 この文書は生成 AI（Claude）を使って作成し、別の担当（生成 AI）の点検を反映した。
