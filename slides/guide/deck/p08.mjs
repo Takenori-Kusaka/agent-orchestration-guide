@@ -80,7 +80,6 @@ export default (L) => {
     L.arrow(s, x1, yb + 0.45, 0.4, 'u', K.muted);
     L.T(s, '的外れなら、先に依頼書を直す', { x: x1 + 0.1, y: yb + 0.52, w: x2 - x1 - 0.2, h: 0.32, fontSize: 13, color: K.muted, align: 'center', margin: 0, valign: 'middle' });
     L.note(s, 'provisional', '「短い依頼」での取り違えは、Anthropic の記事（2025-06。調べものをするシステム）に例がある\nその先の 3 つは、本ガイドの考え。頻度を測った研究は見つかっていない', { x: X, y: 4.75, w: W, h: 1.0, size: 13.5, label: '実測の有無' });
-    gloss(s, DONE, 5.9);
   }
 
   // 8-4 階層・つながり（分かれ道）：主役は 2 種類の箱
@@ -97,9 +96,9 @@ export default (L) => {
       L.arrow(s, c2 + w2 + 0.06, y + bh / 2, c3 - c2 - w2 - 0.12, 'r', K.muted);
     });
     L.box(s, run('環境の不調', '認証・権限・通信のエラー、打ち切り', 20), { x: c1, y: yA, w: w1, h: bh, kind: 'machine' });
-    L.box(s, run('原因を読む', 'コマンドや役割の定義（設定のファイル）の誤りなら、直して新しい会話で再実行'), { x: c2, y: yA, w: w2, h: bh, kind: 'machineSoft' });
-    L.box(s, '人に報告', { x: c3, y: yA, w: w3, h: bh, kind: 'human' });
-    L.T(s, '認証・権限のエラーは回避しない。環境の不調が 2 回続いたときも', { x: c3, y: yA + bh + 0.06, w: w3, h: 0.45, fontSize: 11.5, color: K.muted, margin: 0 });
+    L.box(s, run('原因を読む', '設定の誤りなら、直して新しい会話で再実行'), { x: c2, y: yA, w: w2, h: bh, kind: 'machineSoft' });
+    L.box(s, '直らなければ、人に報告', { x: c3, y: yA, w: w3, h: bh, kind: 'human' });
+    L.T(s, '認証・権限のエラーは、回避せずにすぐ報告。環境の不調が 2 回続いたときも', { x: c3, y: yA + bh + 0.06, w: w3, h: 0.45, fontSize: 11.5, color: K.muted, margin: 0 });
     L.box(s, run('作業の不調', '的外れ、または品質の不足', 20), { x: c1, y: yB, w: w1, h: bh, kind: 'machine' });
     L.box(s, run('差し戻す', '的外れなら依頼書を直す。品質の不足なら差分で指示'), { x: c2, y: yB, w: w2, h: bh, kind: 'machineSoft' });
     L.box(s, run('依頼を見直す', 'やり直しの回数の上限に達したとき'), { x: c3, y: yB, w: w3, h: bh, kind: 'machineSoft' });
@@ -132,7 +131,7 @@ export default (L) => {
     });
     const qx = X, qw = 3.5, bh = 0.8, ax = 5.0, aw = 2.1, y1 = 2.0, y2 = 3.1, y3 = 4.2;
     const run = (t, d) => [{ text: t, options: { fontSize: 15, bold: true, breakLine: true } }, { text: d, options: { fontSize: 11.5, bold: false } }];
-    L.box(s, '右の 2 つの組に当たるか', { x: qx, y: y1, w: qw, h: bh, kind: 'outline', fontSize: 14 });
+    L.box(s, '人が決める場面か、途中で聞く場合か', { x: qx, y: y1, w: qw, h: bh, kind: 'outline', fontSize: 14 });
     L.box(s, '文書やリポジトリを読めば分かるか', { x: qx, y: y2, w: qw, h: bh, kind: 'outline', fontSize: 13.5 });
     L.box(s, run('仮定を台帳に書いて進める', '後から安く直せる選択'), { x: qx, y: y3, w: qw, h: bh, kind: 'machine' });
     L.box(s, '人に聞く', { x: ax, y: y1, w: aw, h: bh, kind: 'human' });
@@ -148,7 +147,6 @@ export default (L) => {
     cap(s, '作業の途中で人に聞く場合', { x: 7.6, y: 3.6, w: 5.1 });
     L.T(s, '解釈が分かれるとき。回数の上限に達したとき。認証や権限のエラー', { x: 7.6, y: 3.98, w: 5.1, h: 0.7, fontSize: 14, margin: 0 });
     L.note(s, 'provisional', '人に聞きすぎるかを直接測った研究は、2026-12 に調べた範囲では見つからなかった', { x: X, y: 5.2, w: W, h: 0.75, size: 14, label: '実測の有無' });
-    gloss(s, LEDGER, 6.03);
   }
 
   // 8-7 主張と証拠：主役は「書き手は 1 つ」
@@ -190,7 +188,6 @@ export default (L) => {
       ['人に聞きすぎる', hero('人への質問の数と、調べれば分かった質問の数'), soft('確認を求めずに進む 6.8%（聞かない側の値）')],
     ], { x: X, y: 2.0, w: W, colW: [3.4, 4.6, 4.1], fontSize: 13, rowH: 0.75, firstBold: false });
     gloss(s, '近い型の値は、Cemri ほか（NeurIPS 2025）が、複数のエージェントを組む仕組み 7 つの記録 1,642 件で数えた内訳', 5.2);
-    gloss(s, LEDGER, 5.55);
   }
 
   // 8-9 まとめ：主役は 1 つ目のカード
@@ -204,6 +201,5 @@ export default (L) => {
     L.card(s, { x: X, y, w: w1, h, fill: K.machine, titleColor: C.background1, bodyColor: C.background1, title: '心配は、自分の環境で数える', titleSize: 24, titleH: 0.8, body: '3 つの心配は、直接測った研究が見つからなかった。件数を数えて、規則を見直す', bodySize: 16 });
     L.card(s, { x: X + w1 + 0.2, y, w: w2, h, title: '黙って自分で始めない', titleSize: 18, body: '条件を先に決め、台帳に書く。上限と環境の場合は、人が認めてから', bodySize: 14.5 });
     L.card(s, { x: X + w1 + 0.4 + w2, y, w: w2, h, title: '書く場所は重ねない', titleSize: 18, body: '同じ場所に書くのは 1 つ。並列にするのは、読む仕事', bodySize: 14.5 });
-    gloss(s, `${LEDGER}。上限は、やり直しの回数の上限`, 4.85);
   }
 };

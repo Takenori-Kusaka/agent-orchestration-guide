@@ -101,7 +101,6 @@ export default (L) => {
     L.T(s, '再開のコマンド（Kiro CLI の公式の文書）', { x: X, y: 4.2, w: w1, h: 0.5, fontSize: 12.5, color: K.muted, margin: 0, align: 'right', valign: 'middle' });
     L.code(s, 'kiro-cli chat --resume-id <会話の ID>', { x: rx, y: 4.2, w: w2, h: 0.5, fontSize: 13 });
     L.note(s, 'provisional', '再開して尋ねると、前に直した 4 か所を正しく挙げた。差分でのやり直しそのものは試していない', { x: X, y: 4.9, w: W, h: 0.75, size: 14, label: 'Kiro CLI 3.8.1（Windows 11、無料プラン）で、小さな課題を 1 回だけ確かめた' });
-    gloss(s, DONE, 5.8);
   }
 
   // 7-5 順序・流れ：主役は「依頼を見直す」
@@ -121,8 +120,7 @@ export default (L) => {
     L.T(s, '上限に達したら', { x: X + bw - 0.6, y: y + h + 0.1, w: gap + 1.2, h: 0.3, fontSize: 12, color: K.muted, align: 'center', margin: 0 });
     L.T(s, 'それでも通らなければ', { x: X + 3 * bw + 2 * gap - 0.9, y: y + h + 0.1, w: gap + 1.8, h: 0.3, fontSize: 12, color: K.muted, align: 'center', margin: 0 });
     L.T(s, '同じ完了条件での差し戻しは 2 回まで\n依頼の回数は、最初の依頼を 1 回目と数えて 4 回まで（見直したあとの 1 回は別に数え、最大 5 回）', { x: X, y: 4.0, w: W, h: 0.7, fontSize: 14, margin: 0 });
-    L.note(s, 'provisional', '2 回は、Magentic-One の論文の実験の値（進展のない手番の数）を借りた。最適と確かめた値ではない\nこの論文は査読前（専門家の審査をまだ経ていない）', { x: X, y: 4.85, w: W, h: 1.0, size: 13.5, label: '上限の数は、本ガイドが置いた初期値' });
-    gloss(s, DONE, 5.98);
+    L.note(s, 'provisional', '2 回は、Magentic-One の論文の実験の値（進展のないやり取りの数）を借りた。最適と確かめた値ではない\nこの論文は査読前（専門家の審査をまだ経ていない）', { x: X, y: 4.85, w: W, h: 1.0, size: 13.5, label: '上限の数は、本ガイドが置いた初期値' });
   }
 
   // 7-6 1 つの数：主役は「14.2%」
@@ -154,6 +152,5 @@ export default (L) => {
     L.card(s, { x: X, y, w: w1, h, fill: K.machine, titleColor: C.background1, bodyColor: C.background1, title: '経緯はファイルに残す', titleSize: 26, titleH: 0.8, body: '依頼書と、台帳（やり直しの経緯を書き足していくファイル）を、メンバーに毎回読ませる', bodySize: 16 });
     L.card(s, { x: X + w1 + 0.2, y, w: w2, h, title: '再開して、差分で', titleSize: 18, body: '同じ会話を再開し、残った指摘と、変えない箇所だけを伝える', bodySize: 14.5 });
     L.card(s, { x: X + w1 + 0.4 + w2, y, w: w2, h, title: '回数の上限で、見直す', titleSize: 18, body: '同じ完了条件での差し戻しは 2 回まで。達したら依頼を見直し、それでも通らなければ人が決める', bodySize: 14.5 });
-    gloss(s, DONE, 4.85);
   }
 };
