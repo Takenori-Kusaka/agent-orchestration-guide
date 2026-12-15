@@ -3,7 +3,7 @@
 
     python tools/build_web_slides.py
 
-Input : .tmp/slides/guide/export/png/sNNN.png (scripts/slides/export.ps1), .tmp/slides/guide/guide.pptx,
+Input : .tmp/slides/guide/export/png/sNNN.png (slide-deck skill: export.ps1), .tmp/slides/guide/guide.pptx,
         .tmp/slides/guide/slidemap.txt (titles), brand/dist/tokens.flat.json (colours)
 Output: docs/index.html, docs/slides/sNNN.webp, docs/slides.json, docs/.nojekyll
 
