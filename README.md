@@ -77,6 +77,7 @@ Part 0 の枚数は表紙を、Part 11 は最終ページを含む。題の一�
 
 ```bash
 npm ci
+npm run skills:check                            # スキルの写しが、写した版の記録（manifest.json）と一致するか
 node .claude/skills/slide-deck/scripts/build.mjs guide --check     # .tmp/slides/guide/guide.pptx
 node .claude/skills/slide-deck/scripts/check.mjs guide             # 密度・型の偏り・色などの検査
 powershell -File .claude/skills/slide-deck/scripts/qa.ps1 -Topic guide       # はみ出しと重なり（PowerPoint が要る）
@@ -84,7 +85,7 @@ powershell -File .claude/skills/slide-deck/scripts/export.ps1 -Topic guide   # P
 python tools/build_web_slides.py                # docs/ に Web 版
 ```
 
-道具の出どころ：スライドの生成器・検査・書き方の規則は、[kusaka-ai-skills](https://github.com/Takenori-Kusaka/kusaka-ai-skills) のスキル `slide-deck` の写し（`.claude/skills/slide-deck/`。写した版は `.claude/skills/manifest.json`。写しは、このリポジトリで直さない）。表現と開示の型（`lint/policies/`）は publishing-hub から、見た目のトークンと書体（`brand/`）は [kusaka-brand](https://github.com/Takenori-Kusaka/kusaka-brand) 0.2.0（baccc9d）から複製した。Web 版のスクリプトは data-intensive-design-guide の `tools/build_web_slides.py` をもとにした。
+道具の出どころ：スライドの生成器・検査・書き方の規則は、[kusaka-ai-skills](https://github.com/Takenori-Kusaka/kusaka-ai-skills) のスキル `slide-deck` の写し（`.claude/skills/slide-deck/`。写した版は `.claude/skills/manifest.json`。写しは、このリポジトリで直さない。写しとのずれは `npm run skills:check`（`scripts/skills-check.mjs`）が、kusaka-ai-skills を取りに行かずに、記録のファイルごとの SHA-256 と比べて検査する）。表現と開示の型（`lint/policies/`）は publishing-hub から、見た目のトークンと書体（`brand/`）は [kusaka-brand](https://github.com/Takenori-Kusaka/kusaka-brand) 0.2.0（baccc9d）から複製した。Web 版のスクリプトは data-intensive-design-guide の `tools/build_web_slides.py` をもとにした。
 
 ## ライセンス
 
