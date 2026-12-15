@@ -1,11 +1,11 @@
 # この題材（guide）の書き手への規則
 
-共通の規則は [docs-src/slides-authoring.md](../../docs-src/slides-authoring.md)、見た目の正本は kusaka-brand の `brand/08-slides.md`（このリポジトリの外。`E:\Github\kusaka-brand\brand\08-slides.md`）。この文書は、この題材だけの規則と、試作（Part 2）の点検で分かった注意。
+共通の規則はスキル `slide-deck` の [references/authoring.md](../../.claude/skills/slide-deck/references/authoring.md)、見た目の正本は kusaka-brand の `brand/08-slides.md`（このリポジトリの外。`E:\Github\kusaka-brand\brand\08-slides.md`）。この文書は、この題材だけの規則と、試作（Part 2）の点検で分かった注意。
 
 ## 読むもの（書き始める前に全部）
 
 1. この文書
-2. `docs-src/slides-authoring.md`（道具の関数、配置、量の上限、言葉）
+2. `.claude/skills/slide-deck/references/authoring.md`（道具の関数、配置、量の上限、言葉）
 3. お手本：`slides/guide/deck/p02.mjs` と、その画像の一覧 `research/preview/p02-prototype-sheet.png`
 4. お手本の点検と対応：`slides/guide/reviews/p02-review-2026-12-03.md`、`p02-review-2026-12-03-response.md`（何が誤りとされ、どう直したか）
 5. `slides/guide/outline.md`（担当の Part の各スライドの題・種類・証拠。題は主張の文。変えるなら理由を報告）
@@ -75,8 +75,8 @@
 ## 確かめ方
 
 ```bash
-node scripts/slides/build.mjs guide --part pNN --check
-node scripts/slides/check.mjs guide
+node .claude/skills/slide-deck/scripts/build.mjs guide --part pNN --check
+node .claude/skills/slide-deck/scripts/check.mjs guide
 ```
 
 - エラー 0 にする。警告（SL4・SL12〜SL16）は読んで直す。SL7（ハッシュ）と SL9（最終ページ）は取りまとめ役が扱う
@@ -85,7 +85,7 @@ node scripts/slides/check.mjs guide
 
 ## 3 版への書き直し（2026-12-03。読み手の側から書く 7 つ）
 
-依頼者から、公開した 2 版に 7 つの指摘があった。規則は `docs-src/slides-authoring.md` 1.1 の「面に載せるのは」「キーメッセージと、そこから言えること」「メリハリ」「言い回し」「語の選び方」。お手本は `slides/guide/deck/p02.mjs`（3 版）と、その一覧 `research/preview/p02-v3-sheet.png`。語は `slides/guide/plain-terms.md`。**上の「用語」の表より、plain-terms.md が優先する**（文脈 → コンテキスト、往復 → ターン、巡 → 回、道具 → ツール）。
+依頼者から、公開した 2 版に 7 つの指摘があった。規則は `.claude/skills/slide-deck/references/authoring.md` 1 節の「面に載せるのは」「キーメッセージと、そこから言えること」「メリハリ」「言い回し」「語の選び方」。お手本は `slides/guide/deck/p02.mjs`（3 版）と、その一覧 `research/preview/p02-v3-sheet.png`。語は `slides/guide/plain-terms.md`。**上の「用語」の表より、plain-terms.md が優先する**（文脈 → コンテキスト、往復 → ターン、巡 → 回、道具 → ツール）。
 
 書き直しでは、次を守る。
 
