@@ -67,7 +67,7 @@
     }
   ],
   "source": {
-    "sha256": "a5097642cbda6a683bda3ce5a0afba2ffc49f138d87755a748aca69f0fd778da",
+    "sha256": "96cf2ea50846a8783ef193adbad16fdc73aab4673e0e066ea17e4fb277826c6d",
     "files": [
       "deck.json",
       "deck/p00.mjs",
@@ -105,9 +105,9 @@
     "replacedAt": null
   },
   "export": {
-    "at": "2026-12-03",
-    "sourceSha256": "a5097642cbda6a683bda3ce5a0afba2ffc49f138d87755a748aca69f0fd778da",
+    "at": "2027-01-01",
+    "sourceSha256": "96cf2ea50846a8783ef193adbad16fdc73aab4673e0e066ea17e4fb277826c6d",
     "slides": 114,
-    "pdfSha256": "14299d4f9de269e7d96a091ce23d72f9ea3a64c0e9c5877e0e4771c6f9838663"
+    "pdfSha256": "62acfb157b991150189a536875c0001c0bf3f18cc8cb2e0e646232cc5e006905"
   }
 }
